@@ -91,7 +91,7 @@
       box-shadow: 0 0 14px var(--accent-1);
     }
 
-    .cv-buttons { display: flex; gap: 12px; }
+    .cv-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
 
     .btn {
       display: inline-flex;
@@ -135,7 +135,7 @@
     .hero {
       position: relative;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.5fr 0.5fr;
       gap: 40px;
       background: linear-gradient(135deg, rgba(12, 18, 32, 0.85), rgba(10, 16, 28, 0.78)),
                   url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
@@ -184,20 +184,23 @@
       margin-bottom: 26px;
     }
 
-    .video-wrapper {
-      border-radius: 18px;
+    .photo-frame {
+      justify-self: center;
+      width: 230px;
+      border-radius: 115px;
       padding: 4px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.6), rgba(129, 140, 248, 0.3));
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.8), rgba(129, 140, 248, 0.4));
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
     }
 
-    .video-box {
-      border-radius: 14px;
-      overflow: hidden;
-      background: #030508;
+    .photo-frame img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      object-position: 50% 38%;
+      border-radius: 111px;
+      display: block;
     }
-
-    video { width: 100%; display: block; max-height: 310px; }
 
     /* Bento Grid */
     .grid {
@@ -219,10 +222,6 @@
       flex-direction: column;
       overflow: hidden;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(56, 189, 248, 0.15);
-    }
-
-    .card:nth-child(4), .card:nth-child(5) {
-      grid-column: span 3;
     }
 
     .card:hover {
@@ -370,10 +369,28 @@
     .modal-body h3 { color: var(--accent-1); font-size: 1.1rem; margin: 20px 0 8px; }
     .modal-body p { color: var(--text-muted); margin-bottom: 14px; font-size: 0.96rem; }
 
+    .doc-list { display: grid; gap: 10px; }
+    .doc-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: 0.2s;
+    }
+    .doc-link span { color: var(--accent-1); font-size: 0.78rem; }
+    .doc-link:hover { border-color: var(--accent-1); background: rgba(56, 189, 248, 0.12); }
+
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; padding: 28px; }
       .hero h1 { font-size: 2rem; }
-      .card, .card:nth-child(4), .card:nth-child(5) { grid-column: span 6; }
+      .card { grid-column: span 6; }
     }
   </style>
 </head>
@@ -398,13 +415,14 @@
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
         CV (FR)
       </a>
+      <a href="https://www.linkedin.com/in/anas-el-amrani-mohamed-390219397" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
     </div>
   </header>
 
   <!-- HOME Section -->
   <section class="hero">
     <div>
-      <span class="badge">Home & Elevator Pitch</span>
+      <span class="badge">Welcome</span>
       <h1><span class="gradient-text">Computer Science & Software Engineering Student</span></h1>
       <p>
         I am a second-year engineering student at <strong>ENSEEIHT</strong> (Toulouse INP), specializing in Computer Science & Telecommunications (<strong>SIL track</strong>). Driven by a strong analytical background from intensive preparatory classes (MPSI/MP), I am passionate about <strong>Artificial Intelligence, Software Development, and Embedded Systems</strong>. I am currently seeking a second-year engineering internship to apply my technical skills to innovative, high-impact projects.
@@ -414,14 +432,9 @@
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </button>
     </div>
-    <div class="video-wrapper">
-      <div class="video-box">
-        <video controls preload="metadata">
-          <source src="pitch.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-      </div>
-    </div>
+    <figure class="photo-frame">
+      <img src="photo.jpg" alt="Portrait of Anas EL AMRANI" width="229" height="300">
+    </figure>
   </section>
 
   <!-- Bento Grid -->
@@ -453,7 +466,7 @@
           <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
         </div>
         <div>
-          <h2>Mobility</h2>
+          <h2>International Mobility</h2>
           <p>International outlook, academic exchange plans, cross-cultural experiences, and language proficiencies.</p>
         </div>
         <div class="card-footer">Explore <span>→</span></div>
@@ -470,7 +483,7 @@
           <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         </div>
         <div>
-          <h2>Civic Engagement</h2>
+          <h2>Sustainability & Civic Engagement</h2>
           <p>Student associations, volunteering initiatives, community involvement, and social responsibility.</p>
         </div>
         <div class="card-footer">Explore <span>→</span></div>
@@ -505,7 +518,24 @@
         </div>
         <div>
           <h2>Career Development</h2>
-          <p>Professional experiences, second-year internship search, career roadmap, and downloadable English & French resumes.</p>
+          <p>Professional experiences, second-year internship search, and downloadable English & French resumes.</p>
+        </div>
+        <div class="card-footer">Explore <span>→</span></div>
+      </div>
+    </div>
+
+    <!-- 6. PPP Career Project -->
+    <div class="card" onclick="openModal('ppp')">
+      <div class="card-banner">
+        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1000&q=80" alt="PPP Career Project">
+      </div>
+      <div class="card-body">
+        <div class="icon-badge">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        </div>
+        <div>
+          <h2>PPP Career Project</h2>
+          <p>My Personal & Professional Project: career direction, supporting evidence, and all related documents.</p>
         </div>
         <div class="card-footer">Explore <span>→</span></div>
       </div>
@@ -563,6 +593,25 @@
 
   setInterval(drawMatrix, 45);
 
+  /* PPP documents: upload the PDF next to index.html, then set ready to true to show it */
+  const pppDocs = [
+    { title: 'CV in English',               file: 'cv-en.pdf',             ready: true  },
+    { title: 'CV in French',                file: 'cv-fr.pdf',             ready: true  },
+    { title: 'PPP presentation (slides)',   file: 'ppp-slides.pdf',        ready: false },
+    { title: 'Cover letter in English',     file: 'cover-letter-en.pdf',   ready: false },
+    { title: 'Cover letter in French',      file: 'cover-letter-fr.pdf',   ready: false },
+    { title: 'Mentor interview report 1',   file: 'mentor-interview-1.pdf', ready: false },
+    { title: 'Mentor interview report 2',   file: 'mentor-interview-2.pdf', ready: false },
+    { title: 'Mentor interview report 3',   file: 'mentor-interview-3.pdf', ready: false },
+    { title: 'Internship report (summary)', file: 'internship-report.pdf', ready: false },
+    { title: 'MBTI results',                file: 'mbti.pdf',              ready: false }
+  ];
+
+  function renderPppDocs() {
+    return pppDocs.filter(d => d.ready).map(d =>
+      `<a href="${d.file}" target="_blank" class="doc-link">${d.title}<span>PDF</span></a>`).join('');
+  }
+
   /* Sections Content (in English) */
   const sectionsData = {
     'home-details': `
@@ -582,16 +631,28 @@
       <p><strong>• Linux Mini-Shell in C:</strong> Developed a custom command-line interpreter (mini-shell) in C under a Linux environment, handling process creation, pipes, redirections, and system calls.</p>
       <p><strong>• Digital Transmission Chain (MATLAB):</strong> Modeled, simulated, and analyzed the performance of a digital communication link in Signal Processing & Telecommunications.</p>
 
+      <h3>Second-Year Projects (Autumn 2026)</h3>
+      <p><strong>• Model-Driven Engineering (Eclipse/EMF):</strong> Within a team of four, built an assessment management tool with Ecore, Xtext, ATL, Sirius, and Acceleo. I worked on the student group and course metamodels and their validation rules in Java.</p>
+      <p><strong>• Operations Research (GLPK):</strong> In a pair, modeled and solved linear and integer optimization problems, including assembly planning, task assignment, and a delivery routing problem (TSP).</p>
+
       <h3>Technical Skills</h3>
       <p><strong>Languages & Tools:</strong> Java, Python, C, Bash, MATLAB, Git, Linux.</p>
     `,
     'mobility': `
-      <h2>Mobility</h2>
-      <p><strong>TODO:</strong> Currently updating this section with details on my international academic background (Morocco – France), exchange semester plans, and language certifications (Spanish, Arabic, French, English, Mandarin).</p>
+      <h2>International Mobility</h2>
+      <h3>From Morocco to France</h3>
+      <p>I completed my secondary education and two years of preparatory classes in <strong>Tétouan and Tangier (Morocco)</strong> before joining <strong>ENSEEIHT in Toulouse (France)</strong> in 2025.</p>
+      <h3>Internship in Morocco</h3>
+      <p>In Summer 2026, I completed a 6-week <strong>Software & Automation Internship</strong> at Devox Sarl AU in <strong>Témara, Morocco</strong>.</p>
+      <h3>Languages</h3>
+      <p><strong>Spanish:</strong> native<br><strong>Arabic:</strong> native<br><strong>French:</strong> C1<br><strong>English:</strong> C1<br><strong>Mandarin:</strong> A1 (HSK 1)</p>
     `,
     'civic': `
-      <h2>Civic Engagement</h2>
-      <p><strong>TODO:</strong> Section currently being drafted — will include details on my participation in the interactive play <em>"Le Procès de King Kong"</em> and the <em>"Picture a Scientist"</em> screening & debate at the Futurs Proches festival.</p>
+      <h2>Sustainability & Civic Engagement</h2>
+      <h3>"Le Procès de King Kong"</h3>
+      <p>I took part in this interactive play, which explores social and legal issues in a creative way.</p>
+      <h3>"Picture a Scientist"</h3>
+      <p>I took part in the screening and debate held at the Futurs Proches festival, on gender equality and ethics in science.</p>
     `,
     'sports': `
       <h2>Sports & Activities</h2>
@@ -600,13 +661,24 @@
     'career': `
       <h2>Career Development</h2>
       <h3>Internship Search & Experience</h3>
-      <p>Previously completed a 6-week <strong>Software & Automation Internship</strong> at Devox Sarl AU (Summer 2026). Currently seeking a second-year assistant engineer internship starting in <strong>June 2027</strong> in Software Engineering, Distributed Systems, AI, or Embedded Systems.</p>
+      <p>Previously completed a 6-week <strong>Software & Automation Internship</strong> at Devox Sarl AU in Témara, Morocco (Summer 2026). Currently seeking a second-year assistant engineer internship starting in <strong>June 2027</strong> in Software Engineering, Distributed Systems, AI, or Embedded Systems.</p>
       <h3>Curriculum Vitae</h3>
       <p>View or download my resumes below:</p>
       <div style="display:flex; gap:12px; margin-top:18px; flex-wrap:wrap;">
         <a href="cv-en.pdf" target="_blank" class="btn btn-primary">Download Resume (EN)</a>
         <a href="cv-fr.pdf" target="_blank" class="btn btn-outline">Télécharger CV (FR)</a>
       </div>
+    `,
+    'ppp': `
+      <h2>PPP Career Project</h2>
+      <h3>Where I Am Heading</h3>
+      <p>I want to build <strong>robust software</strong>, with a particular interest in <strong>distributed systems, Artificial Intelligence, and embedded systems</strong>. My next step is an <strong>assistant engineer internship from June 2027</strong>.</p>
+      <h3>What Supports This Project</h3>
+      <p><strong>• Industry:</strong> 6-week Software & Automation Internship at Devox Sarl AU in Témara, Morocco (Summer 2026), developing Python/Bash automation scripts and data extraction tools.</p>
+      <p><strong>• Training:</strong> Systems & Middleware (SIL) track at ENSEEIHT, with projects in Java, C, and MATLAB.</p>
+      <p><strong>• International profile:</strong> studies in Morocco and France, five languages.</p>
+      <h3>Documents</h3>
+      <div class="doc-list">${renderPppDocs()}</div>
     `
   };
 
