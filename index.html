@@ -1,696 +1,234 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anas EL AMRANI — Engineering E-Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  
-  <style>
-    :root {
-      --bg-base: #03060c;
-      --surface: rgba(12, 18, 32, 0.72);
-      --surface-hover: rgba(18, 28, 48, 0.88);
-      --border: rgba(56, 189, 248, 0.2);
-      --border-glow: rgba(56, 189, 248, 0.7);
-      --accent-1: #38bdf8;
-      --accent-2: #0284c7;
-      --accent-3: #818cf8;
-      --text-main: #f8fafc;
-      --text-muted: #cbd5e1;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anas EL AMRANI, engineering student at ENSEEIHT</title>
+<meta name="description" content="ePortfolio of Anas EL AMRANI, second-year engineering student at ENSEEIHT (Systems &amp; Middleware).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1e3653;--ink:#17263a;--soft:#40506a;--paper:#dfe6ee;--mist:#cfd9e5;--line:#a8b7c8;--wine:#8c2440;--pink:#f0a3b5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{font:400 1.25rem/1.6 "Source Sans 3",sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3,nav,.name{font-family:"Zilla Slab",serif}
+a{color:var(--wine);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--wine);outline-offset:3px;border-radius:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+/* Navigation */
+nav{position:sticky;top:0;z-index:5;background:var(--navy)}
+nav .wrap{display:flex;gap:26px;align-items:center;height:60px;overflow-x:auto;scrollbar-width:none}
+nav a{color:#c3d0de;text-decoration:none;white-space:nowrap;font-size:1.12rem;font-weight:500;line-height:57px;border-bottom:3px solid transparent}
+nav a:hover{color:#fff}
+nav a:focus-visible{outline-color:#fff;outline-offset:-4px}
+nav a.on{color:#fff;border-color:var(--pink)}
 
-    body {
-      background-color: var(--bg-base);
-      color: var(--text-main);
-      font-family: 'Inter', sans-serif;
-      line-height: 1.65;
-      min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
-    }
+/* Welcome */
+.hero{display:grid;grid-template-columns:1fr 440px;gap:56px}
+.intro{padding:64px 0 56px}
+.name{color:var(--navy);white-space:nowrap;font-size:clamp(3.2rem,7.4vw,5.9rem);line-height:.98;letter-spacing:-.01em;word-spacing:.12em;font-weight:700}
+.name span{display:block;font-weight:400}
+.intro p{max-width:34em;margin-top:26px;font-size:1.3rem}
+.links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:30px;align-items:center}
+.main-link{background:var(--navy);color:#fff;text-decoration:none;font-weight:600;padding:11px 22px;border-radius:24px}
+.main-link:hover{background:var(--wine)}
+.arch{background:var(--navy);border-radius:0 0 150px 150px;position:relative;height:610px;overflow:hidden}
+.arch svg{width:100%;height:100%;display:block}
+.photo{width:176px;height:236px;border-radius:88px;object-fit:cover;object-position:50% 38%;display:block;flex:none}
+.who{display:flex;gap:28px;align-items:center;margin-top:44px}
+.who dl{display:grid;gap:10px}
+dt{font-weight:600;color:var(--navy);line-height:1.3}
+dd{color:var(--soft);line-height:1.4}
 
-    /* Blue Matrix Canvas Background */
-    #matrix-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: -1;
-      pointer-events: none;
-    }
+/* Sections */
+section{padding:56px 0 72px}
+section:nth-of-type(odd){background:var(--mist)}
+h2{color:var(--navy);font-size:3.2rem;font-weight:700;line-height:1.1;text-wrap:balance;margin-bottom:26px}
+h3{color:var(--navy);font-size:1.55rem;font-weight:600;line-height:1.3;margin-bottom:6px}
+.body{max-width:43em}
+.body>*+*{margin-top:18px}
+.body>*+h3{margin-top:40px}
+.item{display:grid;grid-template-columns:1fr auto;gap:2px 24px}
+.item p{grid-column:1/-1}
+.item span{color:var(--soft);white-space:nowrap;line-height:1.75}
+.body>.item+.item{margin-top:30px}
+.group{font-size:1.85rem;font-weight:500;color:var(--wine)}
+.shot{grid-column:1/-1;width:100%;height:auto;display:block;margin-top:14px;border-radius:10px}
+.tech{color:var(--soft)}
+table{border-collapse:collapse;width:100%}
+td{padding:9px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;color:var(--soft)}
+section#ppp{min-height:calc(100vh - 60px);background:var(--navy);color:#e4ebf3;border:0}
+#ppp h2,#ppp h3{color:#fff}
+#ppp a:focus-visible{outline-color:#fff}
+.docs{list-style:none}
+.docs a{display:flex;justify-content:space-between;color:#fff;padding:13px 0;border-bottom:1px solid #4a6482;font-weight:600;text-decoration:none}
+.docs a:hover{border-color:var(--pink);color:var(--pink)}
+footer{padding:36px 0;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
 
-    h1, h2, h3, .logo {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      letter-spacing: -0.02em;
-    }
-
-    .container {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 24px 24px 70px;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* Navigation Bar */
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px 26px;
-      background: rgba(10, 15, 28, 0.78);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      margin-bottom: 32px;
-      flex-wrap: wrap;
-      gap: 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    }
-
-    .logo {
-      font-size: 1.25rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .logo-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent-1);
-      box-shadow: 0 0 14px var(--accent-1);
-    }
-
-    .cv-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.88rem;
-      transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-      cursor: pointer;
-      border: none;
-      font-family: 'Inter', sans-serif;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-      color: #03060c;
-      box-shadow: 0 4px 20px rgba(56, 189, 248, 0.35);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 28px rgba(56, 189, 248, 0.6);
-    }
-
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-    }
-
-    .btn-outline:hover {
-      background: rgba(56, 189, 248, 0.15);
-      border-color: var(--accent-1);
-      transform: translateY(-2px);
-    }
-
-    /* HERO / HOME Section */
-    .hero {
-      position: relative;
-      display: grid;
-      grid-template-columns: 1.5fr 0.5fr;
-      gap: 40px;
-      background: linear-gradient(135deg, rgba(12, 18, 32, 0.85), rgba(10, 16, 28, 0.78)),
-                  url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      padding: 46px;
-      border-radius: 26px;
-      border: 1px solid var(--border);
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(56, 189, 248, 0.25);
-      margin-bottom: 32px;
-      align-items: center;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      border-radius: 99px;
-      background: rgba(56, 189, 248, 0.15);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: #7dd3fc;
-      font-size: 0.78rem;
-      font-weight: 600;
-      margin-bottom: 18px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .hero h1 {
-      font-size: 2.5rem;
-      font-weight: 800;
-      line-height: 1.15;
-      margin-bottom: 18px;
-    }
-
-    .gradient-text {
-      background: linear-gradient(135deg, #ffffff 25%, #38bdf8 70%, #818cf8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      color: var(--text-muted);
-      font-size: 1.02rem;
-      margin-bottom: 26px;
-    }
-
-    .photo-frame {
-      justify-self: center;
-      width: 230px;
-      border-radius: 115px;
-      padding: 4px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.8), rgba(129, 140, 248, 0.4));
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
-    }
-
-    .photo-frame img {
-      width: 100%;
-      height: 300px;
-      object-fit: cover;
-      object-position: 50% 38%;
-      border-radius: 111px;
-      display: block;
-    }
-
-    /* Bento Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 22px;
-    }
-
-    .card {
-      grid-column: span 2;
-      background: var(--surface);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-radius: 22px;
-      border: 1px solid var(--border);
-      transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(56, 189, 248, 0.15);
-    }
-
-    .card:hover {
-      transform: translateY(-7px);
-      background: var(--surface-hover);
-      border-color: var(--border-glow);
-      box-shadow: 0 24px 48px -12px rgba(56, 189, 248, 0.35);
-    }
-
-    .card-banner {
-      height: 135px;
-      width: 100%;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .card-banner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-      filter: brightness(0.85);
-    }
-
-    .card:hover .card-banner img {
-      transform: scale(1.08);
-      filter: brightness(1);
-    }
-
-    .card-banner::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to bottom, transparent 35%, rgba(12, 18, 32, 0.96) 100%);
-    }
-
-    .card-body {
-      padding: 18px 26px 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex-grow: 1;
-      position: relative;
-    }
-
-    .icon-badge {
-      position: absolute;
-      top: -26px;
-      left: 26px;
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(10, 15, 28, 0.92);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(56, 189, 248, 0.5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent-1);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
-      transition: 0.3s;
-    }
-
-    .card:hover .icon-badge {
-      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-      color: #03060c;
-      transform: scale(1.08);
-    }
-
-    .card h2 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-top: 14px;
-      margin-bottom: 8px;
-      color: var(--text-main);
-    }
-
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-bottom: 20px;
-    }
-
-    .card-footer {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--accent-1);
-      font-weight: 600;
-      font-size: 0.88rem;
-      transition: gap 0.2s;
-    }
-
-    .card:hover .card-footer { gap: 11px; }
-
-    /* Modal Window */
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 5, 10, 0.85);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      z-index: 1000;
-    }
-
-    .modal.active { display: flex; }
-
-    .modal-content {
-      background: #0c1220;
-      max-width: 680px;
-      width: 100%;
-      padding: 40px;
-      border-radius: 24px;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
-      position: relative;
-      max-height: 85vh;
-      overflow-y: auto;
-    }
-
-    .close-btn {
-      position: absolute;
-      top: 22px;
-      right: 22px;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 1.3rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: 0.2s;
-    }
-
-    .close-btn:hover { background: rgba(56, 189, 248, 0.2); color: #fff; }
-    .modal-body h2 { font-size: 1.7rem; margin-bottom: 18px; }
-    .modal-body h3 { color: var(--accent-1); font-size: 1.1rem; margin: 20px 0 8px; }
-    .modal-body p { color: var(--text-muted); margin-bottom: 14px; font-size: 0.96rem; }
-
-    .doc-list { display: grid; gap: 10px; }
-    .doc-link {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 13px 18px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-main);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.94rem;
-      transition: 0.2s;
-    }
-    .doc-link span { color: var(--accent-1); font-size: 0.78rem; }
-    .doc-link:hover { border-color: var(--accent-1); background: rgba(56, 189, 248, 0.12); }
-
-    @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; padding: 28px; }
-      .hero h1 { font-size: 2rem; }
-      .card { grid-column: span 6; }
-    }
-  </style>
+@media(max-width:900px){
+  body{font-size:1.125rem}
+  h2{font-size:2.2rem}
+  .wrap{padding:0 20px}
+  .hero{grid-template-columns:1fr;gap:0}
+  .intro{padding:40px 0}
+  .arch{height:auto;aspect-ratio:480/560;border-radius:120px 120px 0 0;margin:0 -20px}
+  section{padding:40px 0 48px}
+}
+@media(max-width:480px){.who{gap:20px}.photo{width:130px;height:180px}.item{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
+<nav aria-label="Sections"><div class="wrap">
+<a href="#welcome">Welcome</a><a href="#engineering">Engineering</a><a href="#mobility">Mobility</a><a href="#engagement">Civic engagement</a><a href="#sport">Sport &amp; activities</a><a href="#career">Career</a><a href="#ppp">PPP</a>
+</div></nav>
 
-<!-- Blue Matrix Background -->
-<canvas id="matrix-canvas"></canvas>
-
-<div class="container">
-  <!-- Navigation -->
-  <header>
-    <div class="logo">
-      <span class="logo-dot"></span>
-      Anas EL AMRANI
+<main>
+<div class="wrap hero" id="welcome">
+  <div class="intro">
+    <h1 class="name"><span>Anas</span>EL AMRANI</h1>
+    <p>I am a second-year engineering student at ENSEEIHT in Toulouse, on the Systems &amp; Middleware track. I like software that is robust, and I am interested in distributed systems, artificial intelligence and embedded systems.</p>
+    <div class="links">
+      <a class="main-link" href="cv-en.pdf" target="_blank">CV in English</a>
+      <a href="cv-fr.pdf" target="_blank">CV in French</a>
+      <a href="https://www.linkedin.com/in/anas-el-amrani-mohamed-390219397" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:anas.elamrany@etu.toulouse-inp.fr">Email</a>
     </div>
-    <div class="cv-buttons">
-      <a href="cv-en.pdf" target="_blank" class="btn btn-primary">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        Resume (EN)
-      </a>
-      <a href="cv-fr.pdf" target="_blank" class="btn btn-outline">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        CV (FR)
-      </a>
-      <a href="https://www.linkedin.com/in/anas-el-amrani-mohamed-390219397" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+    <div class="who">
+      <img class="photo" src="photo.jpg" alt="Portrait of Anas EL AMRANI" width="176" height="236">
+      <dl>
+        <div><dt>Looking for</dt><dd>Assistant engineer internship in France, from June 2027</dd></div>
+        <div><dt>Programs in</dt><dd>Java, Python, C, Bash, MATLAB</dd></div>
+        <div><dt>Speaks</dt><dd>Spanish, Arabic, French, English and some Mandarin</dd></div>
+      </dl>
     </div>
-  </header>
-
-  <!-- HOME Section -->
-  <section class="hero">
-    <div>
-      <span class="badge">Welcome</span>
-      <h1><span class="gradient-text">Computer Science & Software Engineering Student</span></h1>
-      <p>
-        I am a second-year engineering student at <strong>ENSEEIHT</strong> (Toulouse INP), specializing in Computer Science & Telecommunications (<strong>SIL track</strong>). Driven by a strong analytical background from intensive preparatory classes (MPSI/MP), I am passionate about <strong>Artificial Intelligence, Software Development, and Embedded Systems</strong>. I am currently seeking a second-year engineering internship to apply my technical skills to innovative, high-impact projects.
-      </p>
-      <button class="btn btn-outline" onclick="openModal('home-details')">
-        Explore my full profile
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </button>
-    </div>
-    <figure class="photo-frame">
-      <img src="photo.jpg" alt="Portrait of Anas EL AMRANI" width="229" height="300">
-    </figure>
-  </section>
-
-  <!-- Bento Grid -->
-  <section class="grid">
-    <!-- 1. Engineering Courses -->
-    <div class="card" onclick="openModal('courses')">
-      <div class="card-banner">
-        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Engineering">
-      </div>
-      <div class="card-body">
-        <div class="icon-badge">
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-        </div>
-        <div>
-          <h2>Engineering Courses</h2>
-          <p>Core Computer Science & Telecommunications modules, lab projects, and software engineering skills at ENSEEIHT.</p>
-        </div>
-        <div class="card-footer">Explore <span>→</span></div>
-      </div>
-    </div>
-
-    <!-- 2. Mobility -->
-    <div class="card" onclick="openModal('mobility')">
-      <div class="card-banner">
-        <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80" alt="Mobility">
-      </div>
-      <div class="card-body">
-        <div class="icon-badge">
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        </div>
-        <div>
-          <h2>International Mobility</h2>
-          <p>International outlook, academic exchange plans, cross-cultural experiences, and language proficiencies.</p>
-        </div>
-        <div class="card-footer">Explore <span>→</span></div>
-      </div>
-    </div>
-
-    <!-- 3. Civic Engagement -->
-    <div class="card" onclick="openModal('civic')">
-      <div class="card-banner">
-        <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=800&q=80" alt="Civic Engagement">
-      </div>
-      <div class="card-body">
-        <div class="icon-badge">
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        </div>
-        <div>
-          <h2>Sustainability & Civic Engagement</h2>
-          <p>Student associations, volunteering initiatives, community involvement, and social responsibility.</p>
-        </div>
-        <div class="card-footer">Explore <span>→</span></div>
-      </div>
-    </div>
-
-    <!-- 4. Sports & Activities -->
-    <div class="card" onclick="openModal('sports')">
-      <div class="card-banner">
-        <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1000&q=80" alt="Sports">
-      </div>
-      <div class="card-body">
-        <div class="icon-badge">
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        </div>
-        <div>
-          <h2>Sports & Activities</h2>
-          <p>Athletic disciplines, teamwork, personal passions, and extracurricular pursuits outside the classroom.</p>
-        </div>
-        <div class="card-footer">Explore <span>→</span></div>
-      </div>
-    </div>
-
-    <!-- 5. Career Development -->
-    <div class="card" onclick="openModal('career')">
-      <div class="card-banner">
-        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80" alt="Career Development">
-      </div>
-      <div class="card-body">
-        <div class="icon-badge">
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-        </div>
-        <div>
-          <h2>Career Development</h2>
-          <p>Professional experiences, second-year internship search, and downloadable English & French resumes.</p>
-        </div>
-        <div class="card-footer">Explore <span>→</span></div>
-      </div>
-    </div>
-
-    <!-- 6. PPP Career Project -->
-    <div class="card" onclick="openModal('ppp')">
-      <div class="card-banner">
-        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1000&q=80" alt="PPP Career Project">
-      </div>
-      <div class="card-body">
-        <div class="icon-badge">
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-        </div>
-        <div>
-          <h2>PPP Career Project</h2>
-          <p>My Personal & Professional Project: career direction, supporting evidence, and all related documents.</p>
-        </div>
-        <div class="card-footer">Explore <span>→</span></div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- Modal Window -->
-<div class="modal" id="modal" onclick="closeModal()">
-  <div class="modal-content" onclick="event.stopPropagation()">
-    <button class="close-btn" onclick="closeModal()">&times;</button>
-    <div class="modal-body" id="modal-body"></div>
+  </div>
+  <div class="arch">
+    <svg viewBox="0 0 480 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of my path: Tétouan, Tangier, Toulouse, and an internship in Témara">
+      <path d="M417 331L414 331L411 331L411 328L414 329L417 330ZM470 282L473 283L477 282L480 283L481 286L479 289L477 292L475 296L473 300L470 302L468 304L462 301L458 300L456 294L455 293L453 292L451 293L448 296L446 293L444 293L444 290L458 279L462 277L470 274L471 276L472 279L470 282ZM509 280L498 275L495 275L494 271L501 270L507 271L510 276L509 280ZM412 320L411 323L405 322L405 318L407 315L409 313L416 311L418 313L418 315L414 320ZM301 123L302 127L307 128L309 129L312 129L314 130L314 134L313 136L313 139L315 139L316 138L318 136L322 140L331 143L334 143L336 143L342 150L346 150L349 149L351 148L354 149L358 152L360 154L369 153L371 154L375 154L380 155L384 154L385 150L386 148L389 148L397 151L400 152L404 153L407 154L409 154L411 159L411 161L411 163L412 166L415 165L420 163L426 165L428 166L430 169L434 168L438 166L444 168L450 170L453 170L454 167L456 167L459 166L461 165L464 164L467 165L470 166L472 166L473 169L475 170L476 172L473 173L470 178L473 180L474 187L470 191L465 195L441 208L436 215L434 216L416 220L404 225L398 226L390 234L387 237L390 237L393 241L387 245L385 246L383 246L375 259L368 268L364 272L360 278L351 294L351 298L356 314L358 318L361 322L368 325L369 327L367 330L361 335L349 342L345 347L344 352L340 354L339 361L337 366L335 371L334 373L338 377L336 379L330 380L317 380L306 388L301 395L296 407L290 415L288 416L284 413L279 412L274 413L271 416L267 417L263 416L255 415L251 416L245 418L240 416L232 416L213 417L211 418L209 421L203 426L194 427L186 430L184 432L180 438L179 443L176 442L176 446L173 447L170 448L164 445L159 441L156 441L152 434L150 430L148 426L148 423L144 421L143 417L146 412L148 409L146 409L144 412L140 407L127 396L128 394L126 395L117 396L109 397L107 386L106 382L106 379L108 373L110 370L113 365L117 360L121 360L124 355L125 353L120 353L111 341L112 339L113 336L113 332L113 329L116 327L119 324L121 321L123 317L123 314L122 312L117 311L113 302L112 296L108 293L105 288L108 287L119 287L121 286L124 282L126 276L127 272L122 267L123 264L125 262L128 260L130 258L128 255L129 252L129 246L129 239L128 234L126 228L127 226L131 224L134 219L138 215L144 212L147 209L149 206L150 204L147 201L144 200L141 200L138 198L138 194L138 190L136 187L133 188L131 187L128 187L122 187L120 186L117 186L116 188L114 191L109 192L106 192L102 191L99 190L92 190L89 191L86 193L83 193L81 189L84 184L83 182L82 180L80 179L78 180L71 182L66 184L62 187L60 188L59 180L63 176L65 173L61 172L61 170L64 167L61 164L61 160L61 157L55 159L54 156L57 151L53 149L50 147L49 145L47 142L47 139L49 133L51 131L54 130L59 126L66 127L71 126L74 124L77 123L80 121L80 119L79 117L80 115L84 113L89 110L94 110L99 107L103 109L106 108L109 110L114 115L121 116L127 115L136 115L141 115L150 114L155 115L162 112L169 115L181 116L188 119L208 122L215 123L225 120L229 119L233 120L239 118L242 118L246 121L258 124L262 121L264 121L273 123L283 126L287 127L294 126L300 123ZM62 187L66 184L69 182L78 180L80 179L82 180L83 182L84 184L82 188L83 192L86 193L89 191L92 190L99 190L102 191L106 192L109 192L114 191L116 189L116 187L120 186L122 187L128 187L131 187L133 188L136 187L138 190L138 194L138 198L141 200L144 200L147 201L149 202L150 205L147 209L144 212L138 215L134 219L131 224L127 226L126 228L128 234L129 239L129 244L129 252L128 255L130 258L128 260L125 262L123 264L122 267L126 270L126 276L124 282L122 285L119 287L108 287L105 288L108 293L111 296L113 302L117 311L122 312L123 314L123 317L121 321L119 324L116 327L113 329L113 332L113 336L112 339L111 341L120 353L124 352L124 355L122 359L117 360L113 365L110 370L108 373L106 379L106 382L107 386L109 397L106 397L95 405L91 405L84 401L72 400L68 399L64 402L60 401L57 404L55 403L57 397L61 386L61 379L62 373L61 366L59 363L61 353L61 348L59 341L66 342L64 340L62 338L59 338L51 341L48 342L48 337L46 332L49 331L52 330L54 328L56 325L55 321L57 317L62 313L59 314L56 316L52 324L50 328L46 329L42 330L39 329L38 326L39 323L40 319L40 312L43 306L42 302L44 300L46 298L50 293L55 281L60 268L59 265L59 261L63 246L64 244L65 240L66 232L66 228L66 225L66 222L64 216L61 204L61 200L63 198L60 198L59 195L59 192L62 187ZM237 664L235 663L232 661L232 658L232 655L233 653L233 650L231 646L231 644L231 642L234 638L236 638L239 639L245 638L259 632L260 630L261 626L262 623L265 621L269 621L276 619L279 619L286 619L292 620L300 620L307 620L312 621L319 621L321 618L319 613L320 610L323 607L326 604L324 600L322 598L318 595L316 594L313 590L311 586L309 578L307 573L305 567L307 556L304 549L304 546L304 543L305 537L304 529L301 521L303 518L303 515L300 512L299 510L300 508L301 505L297 500L290 494L288 491L287 488L293 489L297 489L305 485L312 480L317 477L321 471L325 467L331 463L348 455L350 455L356 457L361 456L364 453L368 446L373 442L380 437L389 433L396 429L405 426L430 424L443 422L451 422L460 416L464 414L483 414L492 409L514 409L514 664ZM421 163L417 165L413 166L411 164L411 161L411 159L414 157L416 157L421 158L422 160L421 163Z" fill="#294565"/><path d="M514 121L512 121L507 120L505 119L503 116L501 115L496 116L494 118L492 120L474 132L471 137L467 145L467 148L468 159L472 164L470 166L467 165L464 164L461 165L459 166L456 167L454 167L453 170L450 170L444 168L438 166L434 168L432 169L429 168L426 165L421 163L422 160L421 158L416 157L414 157L411 159L409 154L407 154L404 153L400 152L397 151L389 148L386 148L385 150L384 154L380 155L375 154L373 154L369 153L361 154L358 152L355 150L352 148L349 149L346 150L344 150L337 145L334 143L331 143L322 140L318 138L316 138L315 139L313 139L313 136L314 134L314 132L312 129L309 129L307 128L304 127L301 124L307 122L312 116L316 96L320 72L322 68L326 66L323 63L321 65L320 67L322 46L323 38L325 29L330 33L334 36L336 39L339 49L341 51L344 53L343 51L340 49L337 36L335 32L332 29L323 23L321 19L324 19L327 20L326 17L325 12L324 -0L324 -2L323 -5L320 -5L318 -6L315 -7L301 -14L297 -21L292 -27L291 -29L291 -32L293 -37L291 -40L289 -41L287 -42L514 -44ZM322 13L321 17L319 13L316 10L315 7L319 9L322 13ZM287 488L288 491L290 494L297 500L301 504L300 508L299 510L300 512L303 515L303 518L301 521L304 529L305 537L304 543L304 546L304 549L307 556L305 567L307 573L309 578L311 586L313 590L316 594L318 595L322 598L324 600L326 604L323 607L320 610L319 613L321 618L321 620L312 621L307 620L300 620L292 620L286 619L279 619L276 619L269 621L265 621L262 623L261 626L260 630L259 632L245 638L239 639L236 638L234 638L232 640L231 644L231 646L233 650L233 653L232 655L232 658L231 660L234 662L237 664L26 664L27 650L32 638L43 621L45 614L46 603L46 600L60 584L69 573L71 570L79 564L104 553L118 544L127 538L131 531L145 503L159 463L160 458L166 457L170 456L174 455L178 452L182 453L180 455L180 460L183 466L188 472L197 480L204 484L214 486L226 482L233 482L236 480L240 483L246 483L253 482L258 479L261 475L261 479L264 485L265 487L269 487L272 488L280 487L287 488Z" fill="#3d5c80"/>
+      <path d="M179 468Q330 330 412 114" fill="none" stroke="#f0a3b5" stroke-width="3"/>
+      <path d="M412 114Q-130 340 126 540" fill="none" stroke="#f0a3b5" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/>
+      <g fill="#fff"><circle cx="179" cy="468" r="6"/><circle cx="164" cy="459" r="6"/><circle cx="126" cy="540" r="6"/><circle cx="412" cy="114" r="8"/></g>
+      <g fill="#fff" font-family="Zilla Slab,serif" font-size="21" font-weight="600">
+        <text x="396" y="98" text-anchor="end">Toulouse</text>
+        <text x="196" y="482">Tétouan</text>
+        <text x="150" y="452" text-anchor="end">Tangier</text>
+        <text x="142" y="548">Témara</text>
+      </g>
+      <g fill="#cbd8e6" font-family="Source Sans 3,sans-serif" font-size="16">
+        <text x="396" y="118" text-anchor="end">ENSEEIHT, since 2025</text>
+        <text x="196" y="502">Baccalaureate, prep classes</text>
+        <text x="150" y="472" text-anchor="end">Prep classes</text>
+        <text x="142" y="568">Internship, summer 2026</text>
+      </g>
+    </svg>
   </div>
 </div>
 
+<section id="engineering"><div class="wrap">
+  <h2>Engineering course</h2>
+  <div class="body">
+    <p>ENSEEIHT (Toulouse INP) trains me in digital sciences: computer science and telecommunications. My track, Systems &amp; Middleware (SIL), covers object-oriented programming, operating systems, distributed systems, middleware and signal processing.</p>
+    <h3 class="group">Second-year projects</h3>
+    <div class="item"><h3>Assessment management tool</h3><span>Autumn 2026, team of four</span>
+      <p>A model-driven engineering project. I worked on the student group and course metamodels, and on their validation rules in Java.</p><p class="tech">Eclipse/EMF, Ecore, Xtext, ATL, Sirius, Acceleo</p></div>
+    <div class="item"><h3>Optimisation problems</h3><span>Autumn 2026, in a pair</span>
+      <p>We modelled and solved assembly planning, task assignment and a delivery route (travelling salesman problem) with linear and integer programming.</p><p class="tech">GLPK</p></div>
+    <h3 class="group">First-year projects</h3>
+    <div class="item"><h3>Gravity-Bot, a video game</h3><span>Spring 2026, team of nine</span>
+      <p>A two-player, turn-based game: each player spends a budget on magnets, thrusters and teleporters to steer a satellite to its target. I worked on the Swing interface, mainly the game window and the level editor, and on detecting when a player wins.</p><p class="tech">Java, Swing</p>
+      <img class="shot" src="gravity-bot.jpg" alt="Gravity-Bot game window: a satellite, planets, walls and the shop of elements a player can place" width="1400" height="1050" loading="lazy"></div>
+    <div class="item"><h3>Mini-shell</h3><span>Spring 2026</span>
+      <p>A command-line interpreter that handles process creation, pipes and redirections through system calls.</p><p class="tech">C, Linux</p></div>
+    <div class="item"><h3>Digital transmission chain</h3><span>Spring 2026</span>
+      <p>Modelling, simulation and performance analysis of a digital communication link.</p><p class="tech">MATLAB</p></div>
+  </div>
+</div></section>
+
+<section id="mobility"><div class="wrap">
+  <h2>International mobility</h2>
+  <div class="body">
+    <p>I went to school in Tétouan, then did two years of preparatory classes in Tangier and Tétouan. In 2025 I moved to Toulouse to join ENSEEIHT. In summer 2026 I went back to Morocco for a six-week internship in Témara.</p>
+    <h3>Languages</h3>
+    <table><tr><td>Spanish</td><td>Native</td></tr><tr><td>Arabic</td><td>Native</td></tr><tr><td>French</td><td>C1</td></tr><tr><td>English</td><td>C1</td></tr><tr><td>Mandarin</td><td>A1 (HSK 1)</td></tr></table>
+  </div>
+</div></section>
+
+<section id="engagement"><div class="wrap">
+  <h2>Sustainability &amp; civic engagement</h2>
+  <div class="body">
+    <div class="item"><h3>Le Procès de King Kong</h3><p>I took part in this interactive play, which explores social and legal issues in a creative way.</p></div>
+    <div class="item"><h3>Picture a Scientist</h3><p>I took part in the screening and debate at the Futurs Proches festival, on gender equality and ethics in science.</p></div>
+  </div>
+</div></section>
+
+<section id="sport"><div class="wrap">
+  <h2>Sport &amp; other activities</h2>
+  <div class="body">
+    <p>I enjoy football and swimming. At ENSEEIHT I also played ultimate frisbee for the first time, as part of the school's sports programme.</p>
+    <p>I like video games too, and building Gravity-Bot in Java with my team let me see how one is made.</p>
+  </div>
+</div></section>
+
+<section id="career"><div class="wrap">
+  <h2>Career development</h2>
+  <div class="body">
+    <div class="item"><h3>Software &amp; automation intern, Devox Sarl AU</h3><span>July to August 2026</span>
+      <p>Six weeks in Témara, Morocco. I developed Python and Bash scripts to automate recurring technical maintenance tasks, and built tools to extract, clean and structure data from APIs, files and the web.</p></div>
+    <div class="item"><h3>Next step</h3><p>An assistant engineer internship in France from June 2027, in software engineering, distributed systems, AI or embedded systems.</p></div>
+  </div>
+</div></section>
+
+<section id="ppp"><div class="wrap">
+  <h2>PPP career project</h2>
+  <div class="body">
+    <p>I want to build robust software, with a particular interest in distributed systems, artificial intelligence and embedded systems.</p>
+    <h3>Documents</h3>
+    <ul class="docs" id="docs"></ul>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Anas EL AMRANI, Toulouse</span><a href="mailto:anas.elamrany@etu.toulouse-inp.fr">anas.elamrany@etu.toulouse-inp.fr</a><a href="https://www.linkedin.com/in/anas-el-amrani-mohamed-390219397" target="_blank" rel="noopener">LinkedIn</a></div></footer>
+
 <script>
-  /* Blue Matrix Rain Animation */
-  const canvas = document.getElementById('matrix-canvas');
-  const ctx = canvas.getContext('2d');
+/* PPP documents: upload the PDF next to index.html, then set ready to true to show it */
+const pppDocs = [
+  { title: 'CV in English',             file: 'cv-en.pdf',              ready: true  },
+  { title: 'CV in French',              file: 'cv-fr.pdf',              ready: true  },
+  { title: 'PPP presentation (slides)', file: 'ppp-slides.pdf',         ready: false },
+  { title: 'Cover letter in English',   file: 'cover-letter-en.pdf',    ready: false },
+  { title: 'Cover letter in French',    file: 'cover-letter-fr.pdf',    ready: false },
+  { title: 'Mentor interview report 1', file: 'mentor-interview-1.pdf', ready: false },
+  { title: 'Mentor interview report 2', file: 'mentor-interview-2.pdf', ready: false },
+  { title: 'Mentor interview report 3', file: 'mentor-interview-3.pdf', ready: false },
+  { title: 'Internship report',         file: 'internship-report.pdf',  ready: false },
+  { title: 'MBTI results',              file: 'mbti.pdf',               ready: false }
+];
+document.getElementById('docs').innerHTML = pppDocs.filter(d => d.ready)
+  .map(d => `<li><a href="${d.file}" target="_blank">${d.title}<span>PDF</span></a></li>`).join('');
 
-  function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
-  resizeCanvas();
-  window.addEventListener('resize', resizeCanvas);
-
-  const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲンABCDEFGHIJKLMNOPQRSTUVWXYZ<>/{}[]';
-  const fontSize = 15;
-  let columns = Math.floor(canvas.width / fontSize);
-  let drops = Array(columns).fill(1);
-
-  window.addEventListener('resize', () => {
-    columns = Math.floor(canvas.width / fontSize);
-    drops = Array(columns).fill(1);
-  });
-
-  function drawMatrix() {
-    ctx.fillStyle = 'rgba(3, 6, 12, 0.08)';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    ctx.font = fontSize + 'px monospace';
-
-    for (let i = 0; i < drops.length; i++) {
-      const text = chars.charAt(Math.floor(Math.random() * chars.length));
-      ctx.fillStyle = Math.random() > 0.85 ? '#7dd3fc' : '#0284c7';
-      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-        drops[i] = 0;
-      }
-      drops[i]++;
-    }
-  }
-
-  setInterval(drawMatrix, 45);
-
-  /* PPP documents: upload the PDF next to index.html, then set ready to true to show it */
-  const pppDocs = [
-    { title: 'CV in English',               file: 'cv-en.pdf',             ready: true  },
-    { title: 'CV in French',                file: 'cv-fr.pdf',             ready: true  },
-    { title: 'PPP presentation (slides)',   file: 'ppp-slides.pdf',        ready: false },
-    { title: 'Cover letter in English',     file: 'cover-letter-en.pdf',   ready: false },
-    { title: 'Cover letter in French',      file: 'cover-letter-fr.pdf',   ready: false },
-    { title: 'Mentor interview report 1',   file: 'mentor-interview-1.pdf', ready: false },
-    { title: 'Mentor interview report 2',   file: 'mentor-interview-2.pdf', ready: false },
-    { title: 'Mentor interview report 3',   file: 'mentor-interview-3.pdf', ready: false },
-    { title: 'Internship report (summary)', file: 'internship-report.pdf', ready: false },
-    { title: 'MBTI results',                file: 'mbti.pdf',              ready: false }
-  ];
-
-  function renderPppDocs() {
-    return pppDocs.filter(d => d.ready).map(d =>
-      `<a href="${d.file}" target="_blank" class="doc-link">${d.title}<span>PDF</span></a>`).join('');
-  }
-
-  /* Sections Content (in English) */
-  const sectionsData = {
-    'home-details': `
-      <h2>About Me</h2>
-      <h3>Academic Background</h3>
-      <p>After completing two years of intensive preparatory classes in Mathematics and Physics (<strong>CPGE MPSI/MP</strong> in Tangier and Tétouan), I joined <strong>ENSEEIHT (Toulouse INP)</strong>. I am currently a second-year engineering student in Digital Sciences (Computer Science & Telecommunications), specializing in the <strong>Systems & Middleware (SIL)</strong> track.</p>
-      <h3>Technical Focus & Internship Goal</h3>
-      <p>My academic training and hands-on experience revolve around <strong>robust software design, distributed systems, Artificial Intelligence, and embedded systems</strong>. Backed by a first software & automation internship and multiple programming projects (Python, Java, C), I am actively seeking an <strong>assistant engineer internship starting in June 2027</strong>.</p>
-    `,
-    'courses': `
-      <h2>Engineering Courses</h2>
-      <h3>Core Curriculum — Systems & Middleware (SIL)</h3>
-      <p>At <strong>ENSEEIHT (Toulouse INP)</strong>, my coursework focuses on Digital Sciences (Computer Science & Telecommunications), covering Object-Oriented Programming, Operating Systems & Linux environments, Distributed Systems, Middleware architectures, and Digital Signal Processing.</p>
-      
-      <h3>Key Academic Projects (March – May 2026)</h3>
-      <p><strong>• Java Video Game Development:</strong> Designed and built a complete video game from scratch using Object-Oriented Programming (OOP) principles within an agile student team.</p>
-      <p><strong>• Linux Mini-Shell in C:</strong> Developed a custom command-line interpreter (mini-shell) in C under a Linux environment, handling process creation, pipes, redirections, and system calls.</p>
-      <p><strong>• Digital Transmission Chain (MATLAB):</strong> Modeled, simulated, and analyzed the performance of a digital communication link in Signal Processing & Telecommunications.</p>
-
-      <h3>Second-Year Projects (Autumn 2026)</h3>
-      <p><strong>• Model-Driven Engineering (Eclipse/EMF):</strong> Within a team of four, built an assessment management tool with Ecore, Xtext, ATL, Sirius, and Acceleo. I worked on the student group and course metamodels and their validation rules in Java.</p>
-      <p><strong>• Operations Research (GLPK):</strong> In a pair, modeled and solved linear and integer optimization problems, including assembly planning, task assignment, and a delivery routing problem (TSP).</p>
-
-      <h3>Technical Skills</h3>
-      <p><strong>Languages & Tools:</strong> Java, Python, C, Bash, MATLAB, Git, Linux.</p>
-    `,
-    'mobility': `
-      <h2>International Mobility</h2>
-      <h3>From Morocco to France</h3>
-      <p>I completed my secondary education and two years of preparatory classes in <strong>Tétouan and Tangier (Morocco)</strong> before joining <strong>ENSEEIHT in Toulouse (France)</strong> in 2025.</p>
-      <h3>Internship in Morocco</h3>
-      <p>In Summer 2026, I completed a 6-week <strong>Software & Automation Internship</strong> at Devox Sarl AU in <strong>Témara, Morocco</strong>.</p>
-      <h3>Languages</h3>
-      <p><strong>Spanish:</strong> native<br><strong>Arabic:</strong> native<br><strong>French:</strong> C1<br><strong>English:</strong> C1<br><strong>Mandarin:</strong> A1 (HSK 1)</p>
-    `,
-    'civic': `
-      <h2>Sustainability & Civic Engagement</h2>
-      <h3>"Le Procès de King Kong"</h3>
-      <p>I took part in this interactive play, which explores social and legal issues in a creative way.</p>
-      <h3>"Picture a Scientist"</h3>
-      <p>I took part in the screening and debate held at the Futurs Proches festival, on gender equality and ethics in science.</p>
-    `,
-    'sports': `
-      <h2>Sports & Activities</h2>
-      <p><strong>TODO:</strong> Currently updating this section with my regular athletic activities and personal interests.</p>
-    `,
-    'career': `
-      <h2>Career Development</h2>
-      <h3>Internship Search & Experience</h3>
-      <p>Previously completed a 6-week <strong>Software & Automation Internship</strong> at Devox Sarl AU in Témara, Morocco (Summer 2026). Currently seeking a second-year assistant engineer internship starting in <strong>June 2027</strong> in Software Engineering, Distributed Systems, AI, or Embedded Systems.</p>
-      <h3>Curriculum Vitae</h3>
-      <p>View or download my resumes below:</p>
-      <div style="display:flex; gap:12px; margin-top:18px; flex-wrap:wrap;">
-        <a href="cv-en.pdf" target="_blank" class="btn btn-primary">Download Resume (EN)</a>
-        <a href="cv-fr.pdf" target="_blank" class="btn btn-outline">Télécharger CV (FR)</a>
-      </div>
-    `,
-    'ppp': `
-      <h2>PPP Career Project</h2>
-      <h3>Where I Am Heading</h3>
-      <p>I want to build <strong>robust software</strong>, with a particular interest in <strong>distributed systems, Artificial Intelligence, and embedded systems</strong>. My next step is an <strong>assistant engineer internship from June 2027</strong>.</p>
-      <h3>What Supports This Project</h3>
-      <p><strong>• Industry:</strong> 6-week Software & Automation Internship at Devox Sarl AU in Témara, Morocco (Summer 2026), developing Python/Bash automation scripts and data extraction tools.</p>
-      <p><strong>• Training:</strong> Systems & Middleware (SIL) track at ENSEEIHT, with projects in Java, C, and MATLAB.</p>
-      <p><strong>• International profile:</strong> studies in Morocco and France, five languages.</p>
-      <h3>Documents</h3>
-      <div class="doc-list">${renderPppDocs()}</div>
-    `
-  };
-
-  function openModal(sectionKey) {
-    document.getElementById('modal-body').innerHTML = sectionsData[sectionKey];
-    document.getElementById('modal').classList.add('active');
-  }
-
-  function closeModal() {
-    document.getElementById('modal').classList.remove('active');
-  }
+/* Highlight the current section in the navigation */
+const links = [...document.querySelectorAll('nav a')];
+const parts = links.map(a => document.querySelector(a.hash));
+let current = -1;
+function mark() {
+  let i = parts.findLastIndex(p => p.getBoundingClientRect().top < 160);
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = parts.length - 1;
+  if (i < 0) i = 0;
+  if (i === current) return;
+  current = i;
+  links.forEach((a, n) => a.classList.toggle('on', n === i));
+  const bar = links[i].parentElement;
+  bar.scrollLeft = links[i].offsetLeft - bar.clientWidth / 2;
+}
+addEventListener('scroll', mark, { passive: true });
+mark();
 </script>
-
 </body>
 </html>
