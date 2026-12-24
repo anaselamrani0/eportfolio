@@ -65,6 +65,10 @@ section#ppp{min-height:calc(100vh - 60px);background:var(--navy);color:#e4ebf3;b
 #ppp h2,#ppp h3{color:#fff}
 #ppp a:focus-visible{outline-color:#fff}
 #ppp .item a{color:var(--pink)}
+.item ul{grid-column:1/-1;padding-left:1.2em;margin-top:10px}
+.item li+li{margin-top:6px}
+#ppp .item span{color:#c3d0de}
+#ppp .body>h3{font-size:1.85rem;color:var(--pink);font-weight:500}
 .docs{list-style:none}
 .docs a{display:flex;justify-content:space-between;color:#fff;padding:13px 0;border-bottom:1px solid #4a6482;font-weight:600;text-decoration:none}
 .docs a:hover{border-color:var(--pink);color:var(--pink)}
@@ -155,6 +159,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
   <h2>International mobility</h2>
   <div class="body">
     <p>I went to school in Tétouan, then did two years of preparatory classes in Tangier and Tétouan. In 2025 I moved to Toulouse to join ENSEEIHT. In summer 2026 I went back to Morocco for a six-week internship in Témara.</p>
+    <p>I would like to discover China one day, and I have started learning Mandarin.</p>
     <h3>Languages</h3>
     <table><tr><td>Spanish</td><td>Native</td></tr><tr><td>Arabic</td><td>Native</td></tr><tr><td>French</td><td>C1</td></tr><tr><td>English</td><td>C1</td></tr><tr><td>Mandarin</td><td>A1 (HSK 1)</td></tr></table>
   </div>
@@ -165,6 +170,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
   <div class="body">
     <div class="item"><h3>Le Procès de King Kong</h3><p>I took part in this interactive play, which explores social and legal issues in a creative way.</p></div>
     <div class="item"><h3>Picture a Scientist</h3><p>I took part in the screening and debate at the Futurs Proches festival, on gender equality and ethics in science.</p></div>
+    <div class="item"><h3>What I want to do next</h3><p>I want to volunteer with a food bank.</p></div>
   </div>
 </div></section>
 
@@ -194,6 +200,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
       <p>The same skills are useful wherever software has to stay reliable for many users.</p></div>
     <div class="item"><h3>Plan C: game programmer</h3>
       <p>On <a href="#engineering">Gravity-Bot</a>, I worked on the game window and the level editor. To go further, I need to learn C++ and a game engine.</p></div>
+    <h3>What I learned from mentors</h3>
+    <div class="item"><h3>My internship supervisor</h3><span>Written feedback, December 2026</span>
+      <p>My supervisor saw me work for six weeks, so I asked for direct feedback and advice on backend development.</p>
+      <ul>
+        <li><strong>My strengths:</strong> I understand the existing system before coding, and I document my scripts.</li>
+        <li><strong>To improve:</strong> asking for help sooner, and handling edge cases such as an unavailable database or a badly formatted file.</li>
+        <li><strong>Expected from a junior:</strong> clean, readable code, careful use of Git, and the ability to say “I don't know yet”.</li>
+        <li><strong>To learn for backend:</strong> APIs, databases in depth, automated tests and Docker.</li>
+        <li><strong>What I changed:</strong> my multiplayer project will include automated tests and handle lost connections.</li>
+      </ul></div>
     <h3>What comes next</h3>
     <p>A small multiplayer project of my own, and an assistant engineer internship in backend development from June 2027.</p>
     <h3>Documents</h3>
